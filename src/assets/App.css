@@ -1,0 +1,39 @@
+.app_contenedor {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.app_areaContenidoPrincipal {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.app_envoltorioPrincipal {
+    flex: 1;
+    display: flex;
+    position: relative;
+    width: 100%;
+    background-color: var(--fondoAplicacion);
+}
+
+.app_desplazamientoLector {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+}
+
+.app_fuenteSerif {
+    font-family: var(--fuenteSerif);
+    line-height: 1.6;
+}
+
+.app_fuenteSans {
+    font-family: var(--fuenteSans);
+    line-height: 1.6;
+}

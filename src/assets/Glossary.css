@@ -1,0 +1,136 @@
+.glossary_contenedor {
+    padding: 3rem 2rem;
+    max-width: var(--anchoMaximoContenedor);
+    margin: 0 auto;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.glossary_encabezado {
+    margin-bottom: 2rem;
+}
+
+.glossary_encabezadoInterior {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.glossary_titulo {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--textoPrincipal);
+}
+
+.glossary_botonSecundario {
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--textoSecundario);
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+.glossary_botonSecundario:hover {
+    color: var(--textoPrincipal);
+}
+
+.glossary_bibliotecaVacia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 0;
+    color: var(--textoSecundario);
+    gap: 1rem;
+}
+
+.glossary_cuadricula {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.glossary_tarjeta {
+    background: var(--fondoAplicacion);
+    padding: 1.5rem;
+    border: 1px solid var(--bordeSutil);
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+.glossary_tarjeta:hover {
+    border-color: var(--textoPrincipal);
+}
+
+.glossary_encabezadoTarjeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.glossary_palabra {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--textoPrincipal);
+    margin: 0;
+}
+
+.glossary_botonIcono {
+    width: 32px;
+    height: 32px;
+    color: var(--textoSecundario);
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glossary_botonIcono:hover {
+    color: var(--textoPrincipal);
+}
+
+.glossary_traduccion {
+    font-size: 1rem;
+    color: var(--textoPrincipal);
+    margin-bottom: 1.5rem;
+    font-weight: 400;
+}
+
+.glossary_pie {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--bordeSutil);
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--textoSecundario);
+}
+
+.glossary_contexto {
+    font-style: italic;
+    max-width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.glossary_botonEliminarTexto {
+    color: var(--textoSecundario);
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 0.2s;
+}
+
+.glossary_botonEliminarTexto:hover {
+    color: var(--textoPrincipal);
+}

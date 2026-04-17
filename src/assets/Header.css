@@ -1,0 +1,100 @@
+.header_contenedor {
+    height: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    background-color: var(--fondoAplicacion);
+    border-bottom: 2px solid var(--bordeSutil);
+    z-index: 50;
+}
+
+.header_seccionLogo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+}
+
+.header_seccionLogo:hover {
+    opacity: 0.6;
+}
+
+.header_imagenLogo {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.header_textoLogo {
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: -0.5px;
+    color: var(--colorDecoracion);
+}
+
+.header_acentoLogo {
+    font-weight: 500;
+    color: var(--textoPrincipal);
+}
+
+.header_seccionControles {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.header_pildoraIdioma {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--marcadorFondo);
+    padding: 0.3rem 1.5rem;
+    border-radius: 999px;
+    border: solid 1px var(--bordeFuerte);
+    color: var(--textoSecundario);
+}
+
+.header_textoEtiquetaIdioma {
+    color: var(--textoPrincipal);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.header_selectorIdioma {
+    background: transparent;
+    border: none;
+    font-weight: 600;
+    color: var(--textoPrincipal);
+    font-size: 0.85rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.header_separadorIdioma {
+    color: var(--textoSecundario);
+    margin: 0 0.5rem;
+}
+
+.header_acciones {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+}
+
+.header_botonIcono {
+    width: 40px;
+    height: 40px;
+    color: var(--textoSecundario);
+}
+
+.header_botonIcono:hover,
+.header_activo {
+    color: var(--textoPrincipal);
+}

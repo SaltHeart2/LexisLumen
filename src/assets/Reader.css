@@ -1,0 +1,137 @@
+.reader_contenedor {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.reader_ventanaVisualizacion {
+    flex: 1;
+    overflow: hidden;
+    padding: 2rem;
+    padding-right: calc(320px + 2rem);
+    position: relative;
+    transition: padding-right 0.3s ease;
+    color: var(--textoPrincipal);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.reader_ventanaVisualizacion * {
+    color: inherit;
+    background-color: transparent;
+    max-width: 100%;
+}
+
+.reader_panelAbierto {
+    padding-right: 2rem;
+}
+
+.reader_medidaOculta {
+    visibility: hidden;
+    position: absolute;
+}
+
+.reader_ventanaVisualizacion p,
+.reader_ventanaVisualizacion span,
+.reader_ventanaVisualizacion div,
+.reader_ventanaVisualizacion a {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+.reader_cargando {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--textoSecundario);
+    font-size: 1.5rem;
+}
+
+.reader_controles {
+    height: 60px;
+    display: grid;
+    grid-template-columns: minmax(0px, 1fr) auto minmax(0px, 1fr);
+    align-items: center;
+    padding: 0 2rem;
+    background-color: var(--fondoAplicacion);
+    border-top: 1px solid var(--bordeSutil);
+    z-index: 10;
+    flex-shrink: 0;
+}
+
+.reader_controlesIzquierda {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.reader_controlesCentro {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.reader_controlesDerecha {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.reader_botonIcono {
+    width: 40px;
+    height: 40px;
+    color: var(--textoSecundario);
+    transition: color 0.2s ease;
+}
+
+.reader_botonIcono:hover {
+    color: var(--textoPrincipal);
+}
+
+.reader_selectorCapitulo {
+    padding: 0.4rem;
+    border: none;
+    background-color: transparent;
+    color: var(--textoSecundario);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    max-width: 250px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    outline: none;
+    transition: color 0.2s ease;
+}
+
+.reader_selectorCapitulo:hover {
+    color: var(--textoPrincipal);
+}
+
+.reader_indicadorPagina {
+    font-size: 0.85rem;
+    color: var(--textoSecundario);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    min-width: 140px;
+    text-align: center;
+}
+
+.reader_separador {
+    cursor: text;
+    transition: background-color 0.2s ease;
+}
+
+.reader_separadorConectadoActivo {
+    cursor: pointer;
+    background-color: var(--marcadorFondo);
+}

@@ -1,0 +1,83 @@
+/*#####################################################################################
+    Las variables de colores reutilizables
+#####################################################################################*/
+
+:root {
+    --fondoAplicacion: #ffffff;
+    --fondoPaneles: #fafafa;
+
+    --textoPrincipal: #000000;
+    --textoSecundario: #737373;
+
+    --bordeSutil: #eaeaea;
+    --bordeFuerte: #cccccc;
+
+    --colorDecoracion: #FA824C;
+    --marcadorFondo: #fff385;
+
+    --fuenteSans: Verdana, Geneva, Tahoma, sans-serif;
+    --fuenteSerif: Georgia, 'Times New Roman', Times, serif;
+
+    --anchoMaximoContenedor: 1200px;
+}
+
+.dark {
+    --fondoAplicacion: #202224;
+    --fondoPaneles: #292d2e;
+
+    --textoPrincipal: #d2d2d2;
+    --textoSecundario: #9a9a9a;
+
+    --bordeSutil: #3b3b3b;
+    --bordeFuerte: #5a5a5a;
+
+    --marcadorFondo: #6d5e42;
+}
+
+.sepia {
+    --fondoAplicacion: #fbf0d9;
+    --fondoPaneles: #f2e4c8;
+
+    --textoPrincipal: #5f4b32;
+    --textoSecundario: #8a7761;
+
+    --bordeSutil: #e3d5b8;
+    --bordeFuerte: #cbbba1;
+
+    --marcadorFondo: #ecdcb9;
+}
+
+
+/*#####################################################################################
+    Componentes genéricos
+#####################################################################################*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--fuenteSans);
+    height: 100vh;
+    background-color: var(--fondoAplicacion);
+    color: var(--textoPrincipal);
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}

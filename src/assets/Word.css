@@ -1,0 +1,46 @@
+.word_envoltorio {
+    position: relative;
+    display: inline-block;
+}
+
+.word_texto {
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.word_envoltorio .word_texto:not(.word_marcado):hover {
+    background-color: var(--marcadorFondo);
+}
+
+.word_envoltorio .word_marcado {
+    background-color: var(--marcadorFondo);
+}
+
+.word_informacionEmergente span {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: var(--informacionIzquierda, 50%);
+    transform: var(--transformacionInformacion, translateX(-50%));
+    z-index: 999;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    background-color: var(--textoPrincipal);
+    color: var(--fondoAplicacion);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2px;
+    font-size: 0.85rem;
+    font-weight: 300;
+    font-family: var(--fuenteSans);
+    font-style: normal;
+    display: block;
+    width: max-content;
+    max-width: 250px;
+    text-align: center;
+}
+
+.word_informacionEmergente span.word_voltearAbajo {
+    bottom: auto !important;
+    top: calc(100% + 8px) !important;
+}
