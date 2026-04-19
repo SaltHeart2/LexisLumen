@@ -16,18 +16,18 @@ import './assets/App.css'
 
 // Lista de libros disponibles
 const listaLibros = [
-    { id: 1, archivo: '/books/en_1.epub', idioma: 'en' },
-    { id: 2, archivo: '/books/en_2.epub', idioma: 'en' },
-    { id: 3, archivo: '/books/en_3.epub', idioma: 'en' },
-    { id: 4, archivo: '/books/fr_1.epub', idioma: 'fr' },
-    { id: 5, archivo: '/books/fr_2.epub', idioma: 'fr' },
-    { id: 6, archivo: '/books/fr_3.epub', idioma: 'fr' },
-    { id: 7, archivo: '/books/es_1.epub', idioma: 'es' },
-    { id: 8, archivo: '/books/es_2.epub', idioma: 'es' },
-    { id: 9, archivo: '/books/es_3.epub', idioma: 'es' },
-    { id: 10, archivo: '/books/de_1.epub', idioma: 'de' },
-    { id: 11, archivo: '/books/de_2.epub', idioma: 'de' },
-    { id: 12, archivo: '/books/de_3.epub', idioma: 'de' }
+    { id: 1, archivo: 'public/books/en_1.epub', idioma: 'en' },
+    { id: 2, archivo: 'public/books/en_2.epub', idioma: 'en' },
+    { id: 3, archivo: 'public/books/en_3.epub', idioma: 'en' },
+    { id: 4, archivo: 'public/books/fr_1.epub', idioma: 'fr' },
+    { id: 5, archivo: 'public/books/fr_2.epub', idioma: 'fr' },
+    { id: 6, archivo: 'public/books/fr_3.epub', idioma: 'fr' },
+    { id: 7, archivo: 'public/books/es_1.epub', idioma: 'es' },
+    { id: 8, archivo: 'public/books/es_2.epub', idioma: 'es' },
+    { id: 9, archivo: 'public/books/es_3.epub', idioma: 'es' },
+    { id: 10, archivo: 'public/books/de_1.epub', idioma: 'de' },
+    { id: 11, archivo: 'public/books/de_2.epub', idioma: 'de' },
+    { id: 12, archivo: 'public/books/de_3.epub', idioma: 'de' }
 ];
 
 function App() {
