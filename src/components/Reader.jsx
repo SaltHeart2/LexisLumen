@@ -233,7 +233,7 @@ const Reader = ({
     };
 
     // La función para calcular cuántos textos caben en la pantalla
-    const medirPagina = (palabras, desplazamientoInicial) => {
+    const medirPagina = (tokens, desplazamientoInicial) => {
         const divMedida = refMedidaOculta.current; // Bloque invisible solo para hacer calculos
         const divContenedor = refContenedor.current; // Bloque del contenido que se ve en la pantalla
 
@@ -246,7 +246,7 @@ const Reader = ({
         const alturaMaximaSegura = divContenedor.clientHeight;
 
         // Obtenemos las etiquetas HTML que estaban abiertas en la página anterior
-        const etiquetasAperturaArr = obtenerEtiquetasAbiertas(palabras, desplazamientoInicial);
+        const etiquetasAperturaArr = obtenerEtiquetasAbiertas(tokens, desplazamientoInicial);
         const prefijoEtiquetas = etiquetasAperturaArr.join('');
 
         // La caja invisible para hacer medidas debe tener la misma anchura que la pantalla real
@@ -254,16 +254,16 @@ const Reader = ({
         divMedida.innerHTML = '';
 
         let bajo = desplazamientoInicial; // El mínimo, desde la palabra actual
-        let alto = palabras.length - 1; // El máximo, la útlima palabra de todo el capítulo
-        let ultimoIndiceAjustado = desplazamientoInicial; // El máximo de palabras que caben en la página
+        let alto = tokens.length - 1; // El máximo, la útlima palabra de todo el capítulo
+        let ultimoIndiceAjustado = desplazamientoInicial; // El máximo de tokens que caben en la página
 
         // Comprobar si ya estamos al final del capítulo
-        if (desplazamientoInicial >= palabras.length) {
-            return { contenido: '', siguienteDesplazamiento: palabras.length, esFinCapitulo: true };
+        if (desplazamientoInicial >= tokens.length) {
+            return { contenido: '', siguienteDesplazamiento: tokens.length, esFinCapitulo: true };
         }
 
         // Poner todos los contenidos a la caja de medición
-        const probarTodoContenido = prefijoEtiquetas + palabras.slice(desplazamientoInicial).join('');
+        const probarTodoContenido = prefijoEtiquetas + tokens.slice(desplazamientoInicial).join('');
         divMedida.innerHTML = probarTodoContenido;
 
         // Comprobamos si el texto cabe en la pantalla
@@ -272,7 +272,7 @@ const Reader = ({
             // Cerrar las etiquetas usando .map para añadir la barra "/" a las etiquetas
             // El reverse es para controlar el orden del cierre 
             // Ej. Si tenemos ["<div>"", "<p>"], debemos cerrar primero el <p> y luego el <div>
-            const etiquetasCierreArr = obtenerEtiquetasAbiertas(palabras, palabras.length)
+            const etiquetasCierreArr = obtenerEtiquetasAbiertas(tokens, tokens.length)
                 .reverse()
                 .map(etiqueta => {
                     const coincidencia = etiqueta.match(/<([a-zA-Z0-9]+)/);
@@ -282,7 +282,7 @@ const Reader = ({
             // El contenido final con las etiquetas cerradas
             const contenidoFinal = probarTodoContenido + etiquetasCierreArr.join('');
 
-            return { contenido: contenidoFinal, siguienteDesplazamiento: palabras.length, esFinCapitulo: true };
+            return { contenido: contenidoFinal, siguienteDesplazamiento: tokens.length, esFinCapitulo: true };
         }
         divMedida.innerHTML = ''; // Vaciar la caja de medición para hacer otros cálculos
 
@@ -290,34 +290,34 @@ const Reader = ({
         while (bajo <= alto) {
             // El algoritmo que empleamos es "Binary Search"
 
-            // Calcula el punto medio (ej. si tenemos 1000 palabras, probamos primero con la mitad, 500 palabras)
+            // Calcula el punto medio (ej. si tenemos 1000 tokens, probamos primero con la mitad, 500 tokens)
             let medio = Math.floor((bajo + alto) / 2);
 
             // Poner todos los contenidos a la caja de medición
-            const contenidoPrueba = prefijoEtiquetas + palabras.slice(desplazamientoInicial, medio + 1).join('');
+            const contenidoPrueba = prefijoEtiquetas + tokens.slice(desplazamientoInicial, medio + 1).join('');
             divMedida.innerHTML = contenidoPrueba;
 
             // Comprobamos si se pasa del tamaño
             if (divMedida.scrollHeight > alturaMaximaSegura) {
-                // Si no cabe, disminuimos el rango (ej. si 500 palabras no cabe, el rango es 0-499 palabras)
+                // Si no cabe, disminuimos el rango (ej. si 500 tokens no cabe, el rango es 0-499 tokens)
                 alto = medio - 1;
             } else {
                 // Si cabe, guardamos este valor como mejor record hasta ahora
                 ultimoIndiceAjustado = medio;
-                bajo = medio + 1; // Aumentamos el rango (ej. si 500 palabras cabe, el rango es 501-999 palabras)
+                bajo = medio + 1; // Aumentamos el rango (ej. si 500 tokens cabe, el rango es 501-999 tokens)
             }
 
             // Sigue así repitiendo varias veces 
-            // Hasta que consigue un número exacto de palabras que caben en la pantalla
+            // Hasta que consigue un número exacto de tokens que caben en la pantalla
         }
 
-        // Juntamos todas las palabras con el número de palabras calculadas
-        let contenidoPagina = prefijoEtiquetas + palabras.slice(desplazamientoInicial, ultimoIndiceAjustado + 1).join('');
+        // Juntamos todas las tokens con el número de tokens calculadas
+        let contenidoPagina = prefijoEtiquetas + tokens.slice(desplazamientoInicial, ultimoIndiceAjustado + 1).join('');
         // Actualizamos el valor de desplazamiento (la siguiente página empezará con esta palabra)
         const sgtDesplazamiento = ultimoIndiceAjustado + 1;
 
         // Una vez calculada el contenido de la página, cerramos las etiquetas que se han quedado abiertas
-        const etiquetasCierreArr = obtenerEtiquetasAbiertas(palabras, sgtDesplazamiento)
+        const etiquetasCierreArr = obtenerEtiquetasAbiertas(tokens, sgtDesplazamiento)
             .reverse()
             .map(etiqueta => {
                 const coincidencia = etiqueta.match(/<([a-zA-Z0-9]+)/);
@@ -326,7 +326,7 @@ const Reader = ({
         contenidoPagina += etiquetasCierreArr.join('');
 
         // Devuelve el contenido calculado, el desplazamiento actualizado y el booleano esFinCapitulo
-        return { contenido: contenidoPagina, siguienteDesplazamiento: sgtDesplazamiento, esFinCapitulo: sgtDesplazamiento >= palabras.length };
+        return { contenido: contenidoPagina, siguienteDesplazamiento: sgtDesplazamiento, esFinCapitulo: sgtDesplazamiento >= tokens.length };
     };
 
     // Calcular la siguiente página en segundo plano
