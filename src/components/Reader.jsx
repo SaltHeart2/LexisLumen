@@ -784,7 +784,7 @@ const Reader = ({
     // Ej. Si el número de conteo es 100, el índice de la primera palabra de la página debe ser 101
     refContadorPalabras.current = obtenerIndicePalabraInicial();
 
-    // Función para transformar el código HTML en componentes de React
+    // Objeto con la función para transformar el código HTML en componentes de React
     const opcionesDeAnalisis = {
         // Aplicamos una regla de reemplazamiento al HTML
         replace: (nodoDom) => {
