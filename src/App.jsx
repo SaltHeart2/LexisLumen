@@ -146,16 +146,13 @@ function App() {
 
             try {
                 // Las claves de cuentas gratuitas terminan en ":fx"
-                // Preguntamos a DeepL cuántos caracteres ha gastado hoy (sirve para validar la clave)
-                const urlOriginal = claveApi.endsWith(':fx')
-                    ? 'https://api-free.deepl.com/v2/usage'
-                    : 'https://api.deepl.com/v2/usage';
-
-                // Usamos corsproxy.io para enviar el mensaje a DeepL, evitando problemas de CORS
-                const urlPuenteCORS = `https://corsproxy.io/?${encodeURIComponent(urlOriginal)}`;
+                // Preguntamos a DeepL cuántos caracteres han gastado hoy (sirve para validar la clave)
+                const urlPuente = claveApi.endsWith(':fx')
+                    ? '/deepl-free/usage'
+                    : '/deepl-pro/usage';
 
                 // Enviamos la petición con nuestra clave oculto en la cabecera
-                const respuesta = await fetch(urlPuenteCORS, {
+                const respuesta = await fetch(urlPuente, {
                     method: 'GET',
                     headers: { 'Authorization': `DeepL-Auth-Key ${claveApi}` }
                 });
@@ -243,15 +240,12 @@ function App() {
                 // console.log(parametros);
 
                 // Las claves de cuentas gratuitas terminan en ":fx"
-                const urlOriginal = claveApi.endsWith(':fx')
-                    ? 'https://api-free.deepl.com/v2/translate'
-                    : 'https://api.deepl.com/v2/translate';
-
-                // Usamos corsproxy.io para enviar el mensaje a DeepL, evitando problemas de CORS
-                const urlPuenteCORS = `https://corsproxy.io/?${encodeURIComponent(urlOriginal)}`;
+                const urlPuente = claveApi.endsWith(':fx')
+                    ? '/deepl-free/translate'
+                    : '/deepl-pro/translate';
 
                 // Enviamos el objeto con el texto a traducir usando POST
-                const respuesta = await fetch(urlPuenteCORS, {
+                const respuestaDeepL = await fetch(urlPuente, {
                     method: 'POST',
                     headers: {
                         'Authorization': `DeepL-Auth-Key ${claveApi}`,
@@ -260,10 +254,10 @@ function App() {
                     body: parametros
                 });
 
-                if (respuesta.ok) {
+                if (respuestaDeepL.ok) {
                     // Si todo funciona correctamente, convertimos la respuesta a JSON
-                    const datosDeepl = await respuestaDeepl.json();
-                    return datosDeepl.translations[0].text; // Extrae el texto traducido
+                    const datosDeepL = await respuestaDeepL.json();
+                    return datosDeepL.translations[0].text; // Extrae el texto traducido
                 }
             } catch (error) {
                 console.error("Error connecting to DeepL:", error);

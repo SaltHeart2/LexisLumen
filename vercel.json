@@ -1,0 +1,12 @@
+{
+    "rewrites": [
+        {
+            "source": "/deepl-free/:path*",
+            "destination": "https://api-free.deepl.com/v2/:path*"
+        },
+        {
+            "source": "/deepl-pro/:path*",
+            "destination": "https://api.deepl.com/v2/:path*"
+        }
+    ]
+}
