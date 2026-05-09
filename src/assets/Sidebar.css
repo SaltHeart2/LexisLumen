@@ -276,3 +276,60 @@
 .sidebar_cajaInformacion b {
     color: var(--textoPrincipal);
 }
+
+.sidebar_entradaTexto {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--bordeFuerte);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--textoPrincipal);
+    font-family: var(--fuenteSans);
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.sidebar_entradaTexto:focus {
+    border-color: var(--textoPrincipal);
+}
+
+.sidebar_textoAyuda {
+    font-size: 0.7rem;
+    color: var(--textoSecundario);
+    line-height: 1.4;
+}
+
+.sidebar_estadoApi {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.sidebar_estado_vacia {
+    color: var(--textoSecundario);
+    font-weight: 600;
+}
+
+.sidebar_estado_comprobando {
+    color: var(--textoSecundario);
+}
+
+.sidebar_estado_valida {
+    color: #12b17c;
+}
+
+.sidebar_estado_invalida {
+    color: #ed4040;
+}
+
+.sidebar_entradaValida {
+    border-color: #12b17c !important;
+}
+
+.sidebar_entradaInvalida {
+    border-color: #ed4040 !important;
+}

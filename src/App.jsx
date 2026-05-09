@@ -71,6 +71,15 @@ function App() {
         return progresoGuardado ? JSON.parse(progresoGuardado) : {};
     });
 
+    // La clave API de DeepL
+    const [claveApi, setClaveApi] = useState(() => {
+        return localStorage.getItem('LexisLumen_apiKey') || '';
+    });
+
+    // El estado para saber si la clave introducida es válida
+    // Su posible valor: vacia, comprobando, valida o invalida
+    const [estadoClaveApi, setEstadoClaveApi] = useState('vacia');
+
     // Estado del panel lateral
     const [panelLateralAbierto, setPanelLateralAbierto] = useState(false); // Si el panel está abierto o cerrado
     const [datosPalabraSeleccionada, setDatosPalabraSeleccionada] = useState(null); // La información de la palabra marcada
@@ -121,9 +130,68 @@ function App() {
 
     }, []); // Ponemos[] para que se ejecute solo una vez (cuando se abre la página por primera vez)
 
+    // Comprobar si la clave introducida por el usuario es válida
+    useEffect(() => {
+
+        // Si la clave está vacía o son espacios
+        if (!claveApi || claveApi.trim() === '') {
+            setEstadoClaveApi('vacia'); // Actualizamos el estado como 'vacia'
+            return;
+        }
+
+        // Empezamos a comprobar la clave introducida
+        const comprobarClave = async () => {
+
+            setEstadoClaveApi('comprobando'); // Actualizamos el estado como 'comprobando'
+
+            try {
+                // Las claves de cuentas gratuitas terminan en ":fx"
+                // Preguntamos a DeepL cuántos caracteres ha gastado hoy (sirve para validar la clave)
+                const urlOriginal = claveApi.endsWith(':fx')
+                    ? 'https://api-free.deepl.com/v2/usage'
+                    : 'https://api.deepl.com/v2/usage';
+
+                // Usamos corsproxy.io para enviar el mensaje a DeepL, evitando problemas de CORS
+                const urlPuenteCORS = `https://corsproxy.io/?${encodeURIComponent(urlOriginal)}`;
+
+                // Enviamos la petición con nuestra clave oculto en la cabecera
+                const respuesta = await fetch(urlPuenteCORS, {
+                    method: 'GET',
+                    headers: { 'Authorization': `DeepL-Auth-Key ${claveApi}` }
+                });
+
+                // Según la respuesta del DeepL, podemos identificar si la clave introducida es válida o no
+                if (respuesta.ok) {
+                    setEstadoClaveApi('valida'); // Actualizar el estado como 'valida'
+                } else {
+                    setEstadoClaveApi('invalida'); // Actualizar el estado como 'invalida'
+                }
+
+            } catch (error) {
+                setEstadoClaveApi('invalida'); // Actualizar el estado como 'invalida'
+            }
+        };
+
+        // Creamos un temporizador para no saturar la API mientras el usuario teclea
+        const temporizador = setTimeout(() => {
+            comprobarClave();
+        }, 1000);
+
+        return () => clearTimeout(temporizador);
+    }, [claveApi]);
+    // Dependencia del efecto (este código ejecuta cuando cambia estos datos)
+
     ////////////////////////////////////////////////////////////////////////////////////////////////
     //                              Funciones de manejo de eventos
     ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // La función para guardar la clave de API introducida por el usuario
+    const guardarClaveApi = (nuevaClave) => {
+        setClaveApi(nuevaClave);
+
+        // Guarda la clave de API en local, para que no se pierda cuando cerramos la pestaña
+        localStorage.setItem('LexisLumen_apiKey', nuevaClave);
+    };
 
     // La función para guardar el progreso de lectura del libro
     const manejarActualizarProgreso = (capitulo, desplazamiento, paginaCapitulo, porcentaje) => {
@@ -153,13 +221,74 @@ function App() {
         setVistaActual('reader');
     };
 
-    // Simular la traducción mediante API
-    const simularTraduccionDeepL = async (texto, idiomaTexto, idiomaTraduccion) => {
-        return new Promise((resolver) => {
-            setTimeout(() => {
-                resolver(`[Translation of ${texto}]`);
-            }, 300);
-        });
+    // La función para traducir el texto
+    const traducirTexto = async (texto, idiomaTexto, idiomaTraduccion) => {
+
+        // Comprobamos si la clave de API introducida es válida
+        if (estadoClaveApi === 'valida') {
+
+            // Si es valida, traducimos el texto usando DeepL
+            try {
+                const parametros = new URLSearchParams(); // Construimos el cuerpo de petición
+
+                // Tenemos que especificar la variante regional para el inglés
+                let idiomaDestinoDeepl = idiomaTraduccion.toUpperCase();
+                if (idiomaDestinoDeepl === 'EN') idiomaDestinoDeepl = 'EN-US';
+
+                // Añadimos los parámetros (texto original, idioma del texto e idioma de traducción) al objeto
+                parametros.append('text', texto);
+                parametros.append('source_lang', idiomaTexto.toUpperCase());
+                parametros.append('target_lang', idiomaDestinoDeepl);
+
+                // console.log(parametros);
+
+                // Las claves de cuentas gratuitas terminan en ":fx"
+                const urlOriginal = claveApi.endsWith(':fx')
+                    ? 'https://api-free.deepl.com/v2/translate'
+                    : 'https://api.deepl.com/v2/translate';
+
+                // Usamos corsproxy.io para enviar el mensaje a DeepL, evitando problemas de CORS
+                const urlPuenteCORS = `https://corsproxy.io/?${encodeURIComponent(urlOriginal)}`;
+
+                // Enviamos el objeto con el texto a traducir usando POST
+                const respuesta = await fetch(urlPuenteCORS, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `DeepL-Auth-Key ${claveApi}`,
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: parametros
+                });
+
+                if (respuesta.ok) {
+                    // Si todo funciona correctamente, convertimos la respuesta a JSON
+                    const datosDeepl = await respuestaDeepl.json();
+                    return datosDeepl.translations[0].text; // Extrae el texto traducido
+                }
+            } catch (error) {
+                console.error("Error connecting to DeepL:", error);
+            }
+        }
+
+        // Si no hay clave o la clave es inválida, usamos MyMemory para traducir el texto
+        try {
+            // Definimos el URL poniendo directamente los parámetros 
+            // (texto original, idioma del texto e idioma de traducción)
+            const urlMyMemory = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=${idiomaTexto}|${idiomaTraduccion}`;
+
+            // Enviamos la petición
+            const respuesta = await fetch(urlMyMemory);
+
+            if (respuesta.ok) {
+                // Si todo funciona correctamente, convertimos la respuesta a JSON
+                const datos = await respuesta.json();
+                return datos.responseData.translatedText; // Extrae el texto traducido
+            }
+
+        } catch (error) {
+            console.error("Error connecting to MyMemory:", error);
+            return `[Translation error]`;
+        }
     };
 
     // Abrir el panel lateral y mostrar la información de la palabra seleccionada
@@ -252,7 +381,7 @@ function App() {
 
         try {
             // Pedir la traducción de la frase
-            const traduccionApi = await simularTraduccionDeepL(frase, idiomaAprendizaje, idiomaUsuario);
+            const traduccionApi = await traducirTexto(frase, idiomaAprendizaje, idiomaUsuario);
 
             // Una vez que tenemos la traducción, actualizamos de nuevo las marcas del libro
             setPalabrasMarcadasPorLibro(estadoAnterior => {
@@ -435,6 +564,9 @@ function App() {
                             fuenteTexto={fuenteTexto} setFuenteTexto={setFuenteTexto}
                             reproducirPronunciacion={reproducirPronunciacion}
                             anadirAGlosario={anadirAGlosario}
+                            claveApi={claveApi}
+                            guardarClaveApi={guardarClaveApi}
+                            estadoClaveApi={estadoClaveApi}
                         />
                     </div>
                 )}

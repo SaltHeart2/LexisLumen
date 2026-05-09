@@ -204,6 +204,7 @@ const Reader = ({
         try {
             const capituloObj = datosLibro.capitulos[indiceCapitulo]; // Accede al capítulo
             const html = await obtenerContenidoCapitulo(datosLibro.instancia, capituloObj); // Cargar el HTML del capítulo
+            // console.log(indiceCapitulo);
 
             // Limpiar los elementos HTML que pueden romperse el diseño del lector
             let htmlSeguro = html
@@ -224,7 +225,12 @@ const Reader = ({
                 .replace(/<(img|image)[^>]*>/gi, '')
                 .replace(/<svg[^>]*>[\s\S]*?<\/svg>/gi, '');
 
-            return htmlSeguro.match(/<[^>]+>|\s+|[^<>\s]+/g) || []; // Cortamos el texto gigante en tokens pequeños
+            // Cortamos el texto gigante en tokens pequeños
+            let tokens = htmlSeguro.match(/<[^>]+>|\s+|[^<>\s]+/g) || [];
+            
+            // console.log(tokens);
+
+            return tokens;
 
         } catch (error) {
             console.log("Error calculating tokens:", error);

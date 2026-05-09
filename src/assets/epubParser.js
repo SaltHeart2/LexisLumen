@@ -179,7 +179,6 @@ export const cargarEpub = async (arrayBuffer) => {
 };
 
 // La función para obtener contenido de un capítulo específico
-// Lo usamos cuando el usuario quiere saltar de capítulo (ej. Leyendo el capítulo 1 y quiere saltar a capítulo 10)
 export const obtenerContenidoCapitulo = async (instanciaLibro, capituloObj) => {
     try {
         // Pedir la carga del capítulo específico

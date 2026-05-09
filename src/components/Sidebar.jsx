@@ -1,4 +1,4 @@
-import { X, Volume2, Bookmark, Settings } from 'lucide-react';
+import { X, Volume2, Bookmark, Settings, Key, CheckCircle, AlertCircle, Loader } from 'lucide-react';
 import '../assets/Sidebar.css'
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -18,7 +18,10 @@ const Sidebar = ({
   fuenteTexto, // El tipo de fuente
   setFuenteTexto,
   reproducirPronunciacion,
-  anadirAGlosario
+  anadirAGlosario,
+  claveApi, // La clave API de DeepL
+  guardarClaveApi,
+  estadoClaveApi // El estado para saber si la clave introducida es válida
 }) => {
   ////////////////////////////////////////////////////////////////////////////////////////////////
   //                             Representación de la interfaz
@@ -162,9 +165,37 @@ const Sidebar = ({
 
             </section>
 
+            {/* El contenedor para mostrar el estado de API */}
+            <section className="sidebar_grupoAjustes">
+
+              {/* El título del bloque de API */}
+              <h4 className="sidebar_etiquetaAjustes">
+                <Key size={12} /> Translation API
+              </h4>
+
+              {/* La casilla para introducir la clave API */}
+              <input
+                type="password"
+                className={`sidebar_entradaTexto ${estadoClaveApi === 'valida' ? 'sidebar_entradaValida' :
+                  estadoClaveApi === 'invalida' ? 'sidebar_entradaInvalida' : ''
+                  }`}
+                placeholder="DeepL API Key (Optional)"
+                value={claveApi}
+                onChange={(e) => guardarClaveApi(e.target.value)}
+              />
+
+              {/* El mensaje que indica la validación de la clave */}
+              <div className={`sidebar_estadoApi sidebar_estado_${estadoClaveApi}`}>
+                {estadoClaveApi === 'vacia' && <span> Empty API key (Using MyMemory) </span>}
+                {estadoClaveApi === 'comprobando' && <><Loader size={12} /> Checking key...</>}
+                {estadoClaveApi === 'valida' && <><CheckCircle size={12} /> DeepL active </>}
+                {estadoClaveApi === 'invalida' && <><AlertCircle size={12} /> Invalid key (Using MyMemory) </>}
+              </div>
+            </section>
+
             {/* El contenedor de instrucciones */}
             <div className="sidebar_cajaInformacion">
-              
+
               <h4>How to use</h4>
 
               <ul>
