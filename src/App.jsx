@@ -40,9 +40,18 @@ function App() {
     const [idiomaAprendizaje, setIdiomaAprendizaje] = useState('en'); // Idioma que queremos aprender
 
     // Estado de las preferencias del lector
-    const [tamanoTexto, setTamanoTexto] = useState(18);
-    const [fuenteTexto, setFuenteTexto] = useState('app_fuenteSerif');
-    const [temaActual, setTemaActual] = useState('light');
+    const [tamanoTexto, setTamanoTexto] = useState(() => {
+        const tamanoGuardado = localStorage.getItem('LexisLumen_textSize');
+        return tamanoGuardado ? parseInt(tamanoGuardado) : 18;
+    });
+    const [fuenteTexto, setFuenteTexto] = useState(() => {
+        const fuenteGuardada = localStorage.getItem('LexisLumen_fontFamily');
+        return fuenteGuardada ? fuenteGuardada : 'app_fuenteSerif';
+    });
+    const [temaActual, setTemaActual] = useState(() => {
+        const temaGuardado = localStorage.getItem('LexisLumen_theme');
+        return temaGuardado ? temaGuardado : 'light';
+    });
 
     // Datos de biblioteca y controla el libro actual que estamos leyendo
     const [libros, setLibros] = useState([]);
@@ -176,6 +185,14 @@ function App() {
 
         return () => clearTimeout(temporizador);
     }, [claveApi]);
+    // Dependencia del efecto (este código ejecuta cuando cambia estos datos)
+
+    // Guardar las configuraciones del lector de forma local
+    useEffect(() => {
+        localStorage.setItem('LexisLumen_textSize', tamanoTexto.toString());
+        localStorage.setItem('LexisLumen_fontFamily', fuenteTexto);
+        localStorage.setItem('LexisLumen_theme', temaActual);
+    }, [tamanoTexto, fuenteTexto, temaActual]);
     // Dependencia del efecto (este código ejecuta cuando cambia estos datos)
 
     ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -467,7 +484,7 @@ function App() {
 
         if (palabraYaExiste) {
             // Si la palabra que queremos guardar ya existe en el glosario, evitamos duplicados
-            
+
             //console.log(111);
             return;
         }
