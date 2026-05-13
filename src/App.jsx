@@ -458,6 +458,20 @@ function App() {
     // Añadir un elemento al glosario
     const anadirAGlosario = () => {
 
+        // Comprobamos si la palabra ya existe en el glosario
+        const palabraYaExiste = glosario.some(
+            elemento => elemento.original.toLowerCase() === datosPalabraSeleccionada.palabra.toLowerCase()
+                && elemento.idiomaOrigen === idiomaAprendizaje
+                && elemento.idiomaDestino === idiomaUsuario
+        );
+
+        if (palabraYaExiste) {
+            // Si la palabra que queremos guardar ya existe en el glosario, evitamos duplicados
+            
+            //console.log(111);
+            return;
+        }
+
         // Cremos un objeto con todos los datos de la palabra
         const nuevoElemento = {
             id: Date.now(), // El id es la fecha y hora exacta en milisegundos, para que nunca se repite

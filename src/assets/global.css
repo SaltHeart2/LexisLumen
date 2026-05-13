@@ -15,8 +15,8 @@
     --colorDecoracion: #FA824C;
     --marcadorFondo: #fff385;
 
-    --fuenteSans: Verdana, Geneva, Tahoma, sans-serif;
-    --fuenteSerif: Georgia, 'Times New Roman', Times, serif;
+    --fuenteSans: Verdana, Geneva, sans-serif;
+    --fuenteSerif: Georgia, 'Times New Roman', serif;
 
     --anchoMaximoContenedor: 1200px;
 }
