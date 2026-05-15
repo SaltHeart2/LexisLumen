@@ -67,11 +67,23 @@ const Sidebar = ({
 
               {/* La traducción de la palabra */}
               <h4 className="sidebar_etiquetaSignificado">
-                Meaning ({idiomaUsuario.toUpperCase()})
+                Translation ({idiomaUsuario.toUpperCase()})
               </h4>
               <p className="sidebar_textoSignificado">
                 {datosPalabraSeleccionada.traduccion || 'Translating...'}
               </p>
+
+              {/* La definición de la palabra */}
+              {datosPalabraSeleccionada.definicion && (
+                <>
+                  <h4 className="sidebar_etiquetaSignificado">
+                    Meaning ({"EN"})
+                  </h4>
+                  <p className="sidebar_textoDefinicion">
+                    {datosPalabraSeleccionada.definicion}
+                  </p>
+                </>
+              )}
 
               {/* El contenedor de los botones interactivos */}
               <div className="sidebar_botonesAccion">

@@ -302,10 +302,35 @@ function App() {
         }
     };
 
+    // La función para obtener la definición de la palabra
+    const obtenerDefinicion = async (palabra, idioma) => {
+        try {
+            // Definimos el URL poniendo directamente los parámetros
+            // (texto original y el idioma del texto)
+            const urlDiccionario = `https://freedictionaryapi.com/api/v1/entries/${idioma}/${encodeURIComponent(palabra)}`
+
+            // Enviamos la petición
+            const respuesta = await fetch(urlDiccionario);
+
+            if (respuesta.ok) {
+                // Si todo funciona correctamente, convertimos la respuesta a JSON
+                const datos = await respuesta.json();
+                // Extraer la primera definición del objeto
+                const primeraDefinicion = datos.entries[0].senses[0].definition;
+
+                return primeraDefinicion;
+            }
+
+        } catch (error) {
+            console.error("Error fetching definition:", error);
+            return null;
+        }
+    };
+
     // Abrir el panel lateral y mostrar la información de la palabra seleccionada
-    const abrirContexto = (palabra, traduccion) => {
-        // Actualiza el estado datosPalabraSeleccionada, guardando la palabra y la traducción correspondiente
-        setDatosPalabraSeleccionada({ palabra: palabra, traduccion: traduccion });
+    const abrirContexto = (palabra, traduccion, definicion) => {
+        // Actualiza el estado datosPalabraSeleccionada, guardando la palabra, la traducción y la definición
+        setDatosPalabraSeleccionada({ palabra: palabra, traduccion: traduccion, definicion: definicion });
         setPanelLateralAbierto(true); // Actualiza el estado panelLateralAbierto a true
     };
 
@@ -318,7 +343,17 @@ function App() {
         // Si la palabra ya está marcada previamente, se abre el panel lateral con la información correspondiente
         if (marcasActuales[id]) {
             const textoAMostrar = marcasActuales[id].fraseCompleta || marcasActuales[id].palabraOriginal;
-            abrirContexto(textoAMostrar, marcasActuales[id].traduccion);
+
+            // Comprobar si la "palabra" forman una frase
+            const esFrase = textoAMostrar.trim().includes(' ');
+
+            // Solo obtenemos la definición cuando es una palabra suelta, si es una frase no mostramos la definición
+            let definicion = null;
+            if (!esFrase) {
+                definicion = await obtenerDefinicion(palabra, idiomaAprendizaje);
+            }
+
+            abrirContexto(textoAMostrar, marcasActuales[id].traduccion, definicion);
             return;
         }
 
