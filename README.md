@@ -33,11 +33,11 @@ Open the web application using the link: [LexisLumen](https://lexis-lumen.vercel
 ### Steps to obtain a DeepL API key:
 In our web application, it is possible to use the DeepL service to improve translation quality. To obtain the API key, you need to register a DeepL account: https://www.deepl.com/es
 
-![Step 1](figuras/p1.png)
+![Step 1](figures/p1.png)
 <p align="center"><b>Figure 1:</b> Open the Account view</p>
 
-![Step 2](figuras/p2.png)
+![Step 2](figures/p2.png)
 <p align="center"><b>Figure 2:</b> Select API keys & limits</p>
 
-![Step 3](figuras/p3.png)
+![Step 3](figures/p3.png)
 <p align="center"><b>Figure 3:</b> Click the Create key button</p>
