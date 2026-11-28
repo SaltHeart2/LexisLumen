@@ -17,7 +17,7 @@
 
 #### Option A:
 
-1. Open a terminal and navigate to the `/aplicacion` folder.
+1. Open a terminal and navigate to the repository folder.
 2. Install all dependencies by running the following command:
 ```bash
 npm install
